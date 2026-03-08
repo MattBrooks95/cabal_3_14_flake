@@ -13,18 +13,15 @@
       tag   = "Cabal-v3.14.2.0";
       hash  = "sha256-0hUwkTYaW2grVTJU9VJtY7iBbbWBsOrCPHkMEy0hKUM=";
     };
-    /*cabal2nixdeps = {
-      mkDerivation, array, async, base, base16-bytestring, binary
-      , bytestring, Cabal, Cabal-described, cabal-install-solver
-      , Cabal-QuickCheck, Cabal-syntax, Cabal-tests, Cabal-tree-diff
-      , containers, cryptohash-sha256, directory, echo, edit-distance
-      , exceptions, filepath, hackage-security, HTTP, lib, lukko, mtl
-      , network-uri, open-browser, parsec, pretty, pretty-show, process
-      , QuickCheck, random, regex-base, regex-posix, resolv
-      , safe-exceptions, semaphore-compat, stm, tagged, tar, tasty
-      , tasty-expected-failure, tasty-golden, tasty-hunit
-      , tasty-quickcheck, text, time, tree-diff, unix, zlib
-      };*/
+    open-browser-source = pkgs.fetchFromGitHub {
+      owner = "mpilgrem";
+      repo  = "open-browser";
+      tag   = "v0.3.0.1";
+      hash  = "sha256-ITk0C2mhZ9vSmdWDUpSIX3Ioj1h074agFkk7ZniyPy0=";
+    };
+    open-browser = haskellPackages.callPackage ./packages/open-browser.nix {
+      open-browser-source = open-browser-source;
+    };
     cabal-syntax = haskellPackages.callPackage ./packages/cabal-syntax.nix {
       cabal-source = cabal-source;
     };
@@ -69,6 +66,7 @@
       Cabal-described = cabal-described;
       Cabal-tests = cabal-tests;
       Cabal-tree-diff = cabal-tree-diff;
+      open-browser = open-browser;
     });
   in {
     packages.${system}.default = cabal-install;
