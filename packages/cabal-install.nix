@@ -7,12 +7,12 @@
 , QuickCheck, random, regex-base, regex-posix, resolv
 , safe-exceptions, semaphore-compat, stm, tagged, tar, tasty
 , tasty-expected-failure, tasty-golden, tasty-hunit
-, tasty-quickcheck, text, time, tree-diff, unix, zlib
+, tasty-quickcheck, text, time, tree-diff, unix, zlib, cabal-source
 }:
 mkDerivation {
   pname = "cabal-install";
   version = "3.14.2.0";
-  src = ./cabal-install;
+  src = "${cabal-source}/cabal-install";
   isLibrary = true;
   isExecutable = true;
   libraryHaskellDepends = [
