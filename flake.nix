@@ -29,6 +29,17 @@
       cabal-source = cabal-source;
       Cabal-syntax = cabal-syntax;
     };
+    hackage-security-source = pkgs.fetchFromGitHub {
+      owner = "haskell";
+      repo  = "hackage-security";
+      tag   = "hackage-security/v0.6.3.2";
+      hash  = "sha256-cJUOMOmaATYq+w6DA/FKMAiMPuWRXgqkoN9gE+22y7g=";
+    };
+    hackage-security = haskellPackages.callPackage ./packages/hackage-security.nix {
+      Cabal = cabal-library;
+      Cabal-syntax = cabal-syntax;
+      hackage-security-source = hackage-security-source;
+    };
     cabal-install-solver = haskellPackages.callPackage ./packages/cabal-install-solver.nix {
       cabal-source = cabal-source;
       Cabal = cabal-library;
@@ -67,6 +78,7 @@
       Cabal-tests = cabal-tests;
       Cabal-tree-diff = cabal-tree-diff;
       open-browser = open-browser;
+      hackage-security = hackage-security;
     });
   in {
     packages.${system}.default = cabal-install;
